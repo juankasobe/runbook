@@ -18,7 +18,7 @@ Status: `in_progress`
 | T2 | Fase 2: Catalog page, linen sidebar, and search/filter UI | S3 | inline | done | ab7ef43 |
 | T3 | Fase 3: Runbook detail page, checklist progress, command copy, and helpful vote | S4 | inline | done | ddac7da |
 | T4 | Fase 4: Admin Demo login, dashboard, and reactive step editor | S5 | inline | done | d2ddcc7 |
-| T5 | Fase 5: Firebase Auth, Firestore repository, firestore.rules, and emulator tests | S6 | inline | in_progress | - |
+| T5 | Fase 5: Firebase Auth, Firestore repository, firestore.rules, and emulator tests | S6 | inline | done | ba0428a, 091775f |
 | T6 | Fase 6: Netlify security headers, production build verification, and deploy prep | S6 | inline | pending | - |
 
 ## Log
@@ -26,4 +26,5 @@ Status: `in_progress`
 - L2: Completed Fase 0 (`a5c3fe5`) and Fase 1 (`052daf7`); 23/23 headless unit tests and production build passed.
 - L3: Completed Fase 2 (`ab7ef43`) and Fase 3 (`ddac7da`); 30/30 headless unit tests and production build (`276.63 kB` initial + lazy chunks) passed.
 - L4: Completed Fase 4 (`d2ddcc7`); 36/36 headless unit tests and production build (`283.00 kB` initial + lazy admin chunks) passed.
-- L5: Provisioned Firebase project `runbook-kb-soberon` (`STANDARD` Firestore `(default)` in `us-east1`), authored `firestore.rules` via `firestore-rules-author`, deployed rules & indexes, and updated environment configs.
+- L5: Provisioned Firebase project `runbook-kb-soberon` (`STANDARD` Firestore `(default)` in `us-east1`), authored `firestore.rules` via `firestore-rules-author`, deployed rules & indexes, and updated environment configs (`ba0428a`).
+- L6: Completed Fase 5B (`091775f`): installed `firebase` + `@firebase/rules-unit-testing`, implemented `FirebaseService`, `FirebaseAuthAdapter`, `FirestoreRunbookRepository`, updated Admin/Catalog UI, passed 44/44 Karma specs, 7/7 Firestore emulator rules tests, and production build (`499.41 kB` initial).
