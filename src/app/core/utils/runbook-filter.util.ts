@@ -8,7 +8,7 @@ function normalizeText(value: string): string {
     .trim();
 }
 
-/** Filters and ranks runbooks by query, category, and tag (helpfulCount desc, updatedAt desc). */
+/** Filters and ranks runbooks by query, category, and tag (newest updatedAt/createdAt first, then helpfulCount). */
 export function filterRunbooks(runbooks: readonly Runbook[], filter: RunbookFilter): Runbook[] {
   const query = normalizeText(filter.query);
 
@@ -34,10 +34,15 @@ export function filterRunbooks(runbooks: readonly Runbook[], filter: RunbookFilt
       return haystack.includes(query);
     })
     .sort((a, b) => {
-      if (b.helpfulCount !== a.helpfulCount) {
-        return b.helpfulCount - a.helpfulCount;
+      const byUpdated = b.updatedAt.localeCompare(a.updatedAt);
+      if (byUpdated !== 0) {
+        return byUpdated;
       }
-      return b.updatedAt.localeCompare(a.updatedAt);
+      const byCreated = b.createdAt.localeCompare(a.createdAt);
+      if (byCreated !== 0) {
+        return byCreated;
+      }
+      return b.helpfulCount - a.helpfulCount;
     });
 }
 

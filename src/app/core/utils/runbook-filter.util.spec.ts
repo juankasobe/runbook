@@ -39,7 +39,7 @@ const SAMPLE: Runbook[] = [
     symptom: 'Base de datos en modo solo lectura',
     rootCause: 'archive_command fallando sin limpieza',
     steps: [{ order: 1, title: 'Revisar pg_wal', detail: 'Inspeccionar uso de disco' }],
-    helpfulCount: 18,
+    helpfulCount: 0,
     status: 'published',
     createdAt: '2026-10-02T10:00:00.000Z',
     updatedAt: '2026-10-08T10:00:00.000Z',
@@ -60,9 +60,18 @@ describe('runbook filter utilities', () => {
     expect(result.map((r) => r.id)).toEqual(['1']);
   });
 
-  it('sorts by helpfulCount descending then updatedAt descending', () => {
-    const result = filterRunbooks(SAMPLE, { query: '', category: 'All', tag: null });
-    expect(result.map((r) => r.id)).toEqual(['3', '2', '1']);
+  it('sorts newest updatedAt first even with zero helpful votes, breaking ties by helpfulCount', () => {
+    const withTie: Runbook[] = [
+      ...SAMPLE,
+      {
+        ...SAMPLE[1],
+        id: '4',
+        helpfulCount: 25,
+        updatedAt: '2026-10-04T10:00:00.000Z',
+      },
+    ];
+    const result = filterRunbooks(withTie, { query: '', category: 'All', tag: null });
+    expect(result.map((r) => r.id)).toEqual(['3', '1', '4', '2']);
   });
 
   it('extracts sorted tag counts within the requested limit', () => {
