@@ -1,0 +1,153 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Target Firestore Edition: STANDARD ((default) database)
+//
+// Collection: runbooks
+// Document ID: {runbookId}
+// Fields (all 11 fields required):
+//   - title: string (required, 4..180 chars)
+//   - slug: string (required, 1..180 chars)
+//   - category: string (required, enum: 'Odoo' | 'Hardware' | 'Network' | 'Software')
+//   - tags: list<string> (required, 0..10 items; each tag 1..60 chars)
+//   - symptom: string (required, 8..2000 chars)
+//   - rootCause: string (required, 8..2000 chars)
+//   - steps: list<map> (required, 1..30 items)
+//   - helpfulCount: int (required, == 0 on create, >= 0 on admin update, +1 on public vote)
+//   - status: string (required, enum: 'draft' | 'published')
+//   - createdAt: string (required, 10..40 chars, ISO-8601 timestamp, immutable)
+//   - updatedAt: string (required, 10..40 chars, ISO-8601 timestamp)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (('admin' in request.auth.token && request.auth.token.admin == true) ||
+         ('email_verified' in request.auth.token &&
+          'email' in request.auth.token &&
+          request.auth.token.email_verified == true &&
+          request.auth.token.email == 'soberonjuandev@gmail.com'));
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function validStringLength(value, minLen, maxLen) {
+      return value is string && value.size() >= minLen && value.size() <= maxLen;
+    }
+
+    function isValidTag(tag) {
+      return validStringLength(tag, 1, 60);
+    }
+
+    function isValidTagList(tags) {
+      return tags is list &&
+        tags.size() <= 10 &&
+        (tags.size() < 1 || isValidTag(tags[0])) &&
+        (tags.size() < 2 || isValidTag(tags[1])) &&
+        (tags.size() < 3 || isValidTag(tags[2])) &&
+        (tags.size() < 4 || isValidTag(tags[3])) &&
+        (tags.size() < 5 || isValidTag(tags[4])) &&
+        (tags.size() < 6 || isValidTag(tags[5])) &&
+        (tags.size() < 7 || isValidTag(tags[6])) &&
+        (tags.size() < 8 || isValidTag(tags[7])) &&
+        (tags.size() < 9 || isValidTag(tags[8])) &&
+        (tags.size() < 10 || isValidTag(tags[9]));
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidRunbook(data) {
+      let allowedFields = [
+        'title',
+        'slug',
+        'category',
+        'tags',
+        'symptom',
+        'rootCause',
+        'steps',
+        'helpfulCount',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ];
+      return hasOnlyAllowedFields(data, allowedFields) &&
+        hasRequiredFields(data, allowedFields) &&
+        validStringLength(data.title, 4, 180) &&
+        validStringLength(data.slug, 1, 180) &&
+        data.category is string &&
+        data.category in ['Odoo', 'Hardware', 'Network', 'Software'] &&
+        isValidTagList(data.tags) &&
+        validStringLength(data.symptom, 8, 2000) &&
+        validStringLength(data.rootCause, 8, 2000) &&
+        data.steps is list &&
+        data.steps.size() >= 1 &&
+        data.steps.size() <= 30 &&
+        data.helpfulCount is int &&
+        data.helpfulCount >= 0 &&
+        data.status is string &&
+        data.status in ['draft', 'published'] &&
+        validStringLength(data.createdAt, 10, 40) &&
+        validStringLength(data.updatedAt, 10, 40);
+    }
+
+    function isPublicHelpfulIncrement() {
+      return resource.data.status == 'published' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['helpfulCount']) &&
+        request.resource.data.helpfulCount is int &&
+        request.resource.data.helpfulCount == resource.data.helpfulCount + 1;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Default deny for all unmatched paths and subcollections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /runbooks/{runbookId} {
+      // Public users may read published runbooks; admins may read all (including drafts).
+      allow read: if resource.data.status == 'published' || isAdmin();
+
+      // Admins may create runbooks with strict schema validation and initial helpfulCount == 0.
+      allow create: if isAdmin() &&
+        isValidRunbook(request.resource.data) &&
+        request.resource.data.helpfulCount == 0;
+
+      // Branch A: Admins may update runbooks while keeping createdAt immutable and valid schema.
+      // Branch B: Public users may atomically increment helpfulCount by +1 on published runbooks only.
+      allow update: if isValidRunbook(request.resource.data) && (
+        (isAdmin() &&
+         request.resource.data.createdAt == resource.data.createdAt &&
+         request.resource.data.helpfulCount >= 0) ||
+        isPublicHelpfulIncrement()
+      );
+
+      // Only admins may delete runbooks.
+      allow delete: if isAdmin();
+    }
+  }
+}
