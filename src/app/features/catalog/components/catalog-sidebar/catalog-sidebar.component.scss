@@ -1,0 +1,120 @@
+.sidebar {
+  background-color: var(--rb-sidebar);
+  border: 1px solid var(--rb-rule);
+  border-radius: var(--rb-radius-lg);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar__heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.sidebar__heading {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rb-ink-3);
+}
+
+.sidebar__reset {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--rb-accent);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sidebar__categories {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sidebar__cat-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--rb-radius-sm) var(--rb-radius-sm) 0;
+  background: transparent;
+  color: var(--rb-ink-2);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+
+  &:hover {
+    color: var(--rb-ink);
+    background-color: var(--rb-surface-hover);
+  }
+
+  &--active {
+    background-color: var(--rb-paper);
+    border-left-color: var(--rb-accent);
+    color: var(--rb-ink);
+    font-weight: 600;
+  }
+}
+
+.sidebar__count {
+  font-size: 0.75rem;
+  color: var(--rb-ink-3);
+}
+
+.sidebar__divider {
+  border-top: 1px solid var(--rb-rule);
+}
+
+.sidebar__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.sidebar__tag-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 0.78rem;
+  color: var(--rb-ink-2);
+  cursor: pointer;
+  transition: color 150ms ease;
+
+  &:hover {
+    color: var(--rb-ink);
+  }
+
+  &--active {
+    color: var(--rb-accent);
+    text-decoration: underline;
+  }
+}
+
+.sidebar__hints {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--rb-ink-3);
+}
+
+.sidebar__kbd {
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--rb-rule);
+  border-radius: var(--rb-radius-sm);
+  background-color: var(--rb-paper);
+  font-size: 0.72rem;
+}

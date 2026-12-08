@@ -1,0 +1,51 @@
+<aside class="sidebar" aria-label="Filtros del catálogo">
+  <div class="sidebar__section">
+    <div class="sidebar__heading-row">
+      <h2 class="sidebar__heading">Secciones</h2>
+      @if (hasActiveFilters()) {
+        <button type="button" class="sidebar__reset" (click)="resetFilters.emit()">
+          Limpiar
+        </button>
+      }
+    </div>
+
+    <div class="sidebar__categories">
+      @for (item of categoryCounts(); track item.category) {
+        <button
+          type="button"
+          class="sidebar__cat-btn"
+          [class.sidebar__cat-btn--active]="selectedCategory() === item.category"
+          (click)="categorySelect.emit(item.category)"
+        >
+          <span>{{ item.label }}</span>
+          <span class="rb-mono sidebar__count">{{ item.count }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="sidebar__divider"></div>
+
+  <div class="sidebar__section">
+    <h2 class="sidebar__heading">Etiquetas</h2>
+    <div class="sidebar__tags">
+      @for (item of tags(); track item.tag) {
+        <button
+          type="button"
+          class="rb-mono sidebar__tag-btn"
+          [class.sidebar__tag-btn--active]="selectedTag() === item.tag"
+          (click)="tagToggle.emit(item.tag)"
+        >
+          #{{ item.tag }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="sidebar__divider"></div>
+
+  <div class="sidebar__hints">
+    <div>Atajo <kbd class="rb-mono sidebar__kbd">/</kbd> para buscar</div>
+    <div><kbd class="rb-mono sidebar__kbd">Esc</kbd> limpia la búsqueda</div>
+  </div>
+</aside>

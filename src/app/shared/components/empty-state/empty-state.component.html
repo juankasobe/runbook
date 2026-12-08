@@ -1,0 +1,11 @@
+<div class="empty">
+  <h2 class="empty__title rb-serif">{{ title() }}</h2>
+  @if (description()) {
+    <p class="empty__desc">{{ description() }}</p>
+  }
+  @if (actionLabel()) {
+    <button type="button" class="rb-btn rb-btn--primary empty__action" (click)="action.emit()">
+      {{ actionLabel() }}
+    </button>
+  }
+</div>

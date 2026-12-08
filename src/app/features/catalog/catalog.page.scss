@@ -1,0 +1,134 @@
+.catalog {
+  padding-top: 2rem;
+}
+
+.catalog__mobile-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--rb-rule);
+}
+
+.catalog__filter-badge {
+  font-size: 0.78rem;
+  color: var(--rb-accent);
+}
+
+.catalog__mobile-count {
+  font-size: 0.8rem;
+  color: var(--rb-ink-3);
+}
+
+.catalog__layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.catalog__sidebar {
+  position: sticky;
+  top: 5.25rem;
+}
+
+.catalog__main {
+  min-width: 0;
+}
+
+.catalog__header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rb-rule);
+}
+
+.catalog__title {
+  margin: 0;
+  font-size: clamp(1.9rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  font-weight: 600;
+  color: var(--rb-ink);
+}
+
+.catalog__subtitle {
+  margin: 0.5rem 0 0;
+  font-size: 0.98rem;
+  color: var(--rb-ink-2);
+  max-width: 40rem;
+}
+
+.catalog__toolbar {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.catalog__search-wrap {
+  position: relative;
+  flex: 1 1 18rem;
+  max-width: 26rem;
+}
+
+.catalog__search {
+  width: 100%;
+  padding: 0.55rem 2.3rem 0.55rem 0.85rem;
+  border-radius: var(--rb-radius-md);
+  border: 1px solid var(--rb-rule-strong);
+  background-color: var(--rb-paper);
+  color: var(--rb-ink);
+  font-size: 0.92rem;
+
+  &::placeholder {
+    color: var(--rb-ink-3);
+  }
+}
+
+.catalog__search-kbd {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.08rem 0.4rem;
+  border: 1px solid var(--rb-rule);
+  border-radius: var(--rb-radius-sm);
+  background-color: var(--rb-sidebar);
+  color: var(--rb-ink-3);
+  font-size: 0.72rem;
+  pointer-events: none;
+}
+
+.catalog__count {
+  font-size: 0.82rem;
+  color: var(--rb-ink-3);
+}
+
+@media (max-width: 768px) {
+  .catalog {
+    padding-top: 1.25rem;
+  }
+
+  .catalog__mobile-bar {
+    display: flex;
+  }
+
+  .catalog__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .catalog__sidebar {
+    display: none;
+    position: static;
+
+    &--open {
+      display: block;
+    }
+  }
+
+  .catalog__count {
+    display: none;
+  }
+}

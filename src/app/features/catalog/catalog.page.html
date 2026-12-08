@@ -1,0 +1,80 @@
+<div class="rb-container catalog">
+  <div class="catalog__mobile-bar">
+    <button
+      type="button"
+      class="rb-btn catalog__filter-btn"
+      [attr.aria-expanded]="mobileFiltersOpen()"
+      (click)="toggleMobileFilters()"
+    >
+      <span>Archivo</span>
+      <span class="rb-mono catalog__filter-badge">{{ mobileFilterSummary() }}</span>
+    </button>
+    <span class="catalog__mobile-count">
+      {{ filteredRunbooks().length }} {{ filteredRunbooks().length === 1 ? 'guía' : 'guías' }}
+    </span>
+  </div>
+
+  <div class="catalog__layout">
+    <div class="catalog__sidebar" [class.catalog__sidebar--open]="mobileFiltersOpen()">
+      <app-catalog-sidebar
+        [selectedCategory]="selectedCategory()"
+        [selectedTag]="selectedTag()"
+        [categoryCounts]="categoryCounts()"
+        [tags]="popularTags()"
+        [hasActiveFilters]="hasActiveFilters()"
+        (categorySelect)="onCategorySelect($event)"
+        (tagToggle)="onTagToggle($event)"
+        (resetFilters)="resetFilters()"
+      />
+    </div>
+
+    <div class="catalog__main">
+      <header class="catalog__header">
+        <div class="catalog__intro">
+          <h1 class="catalog__title rb-serif">Manual de operaciones</h1>
+          <p class="catalog__subtitle">
+            Notas de campo verificadas para diagnóstico y resolución de incidentes en Odoo, redes, hardware y sistemas.
+          </p>
+        </div>
+
+        <div class="catalog__toolbar">
+          <div class="catalog__search-wrap">
+            <label for="catalog-search" class="sr-only">Buscar guías</label>
+            <input
+              #searchInput
+              id="catalog-search"
+              type="search"
+              class="catalog__search"
+              placeholder="Buscar por síntoma, comando o etiqueta..."
+              [value]="query()"
+              (input)="onSearchInput($event)"
+            />
+            <kbd class="rb-mono catalog__search-kbd" aria-hidden="true">/</kbd>
+          </div>
+
+          <span class="catalog__count">
+            {{ filteredRunbooks().length }}
+            {{ filteredRunbooks().length === 1 ? 'guía publicada' : 'guías publicadas' }}
+          </span>
+        </div>
+      </header>
+
+      @if (filteredRunbooks().length > 0) {
+        <div class="catalog__list" role="list">
+          @for (item of filteredRunbooks(); track item.id) {
+            <div role="listitem">
+              <app-runbook-index-item [runbook]="item" />
+            </div>
+          }
+        </div>
+      } @else {
+        <app-empty-state
+          title="Ninguna nota coincide con esa búsqueda"
+          description="Probá quitar el filtro activo o buscar por otro término técnico."
+          actionLabel="Ver todas las guías"
+          (action)="resetFilters()"
+        />
+      }
+    </div>
+  </div>
+</div>

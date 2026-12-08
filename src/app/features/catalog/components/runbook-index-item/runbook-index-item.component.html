@@ -1,0 +1,27 @@
+<a class="entry" [routerLink]="['/runbooks', runbook().slug]">
+  <div class="entry__meta">
+    <div class="entry__eyebrow">
+      <span class="entry__category">{{ runbook().category }}</span>
+      <span aria-hidden="true">·</span>
+      <span>{{ runbook().steps.length }} {{ runbook().steps.length === 1 ? 'paso' : 'pasos' }}</span>
+    </div>
+    @if (formattedDate()) {
+      <time class="entry__date" [attr.datetime]="runbook().updatedAt">{{ formattedDate() }}</time>
+    }
+  </div>
+
+  <h2 class="entry__title rb-serif">{{ runbook().title }}</h2>
+  <p class="entry__symptom">{{ runbook().symptom }}</p>
+
+  <div class="entry__footer">
+    <div class="entry__tags">
+      @for (tag of runbook().tags; track tag) {
+        <span class="rb-mono entry__tag">#{{ tag }}</span>
+      }
+    </div>
+    <div class="entry__actions">
+      <span class="entry__helpful">{{ runbook().helpfulCount }} útiles</span>
+      <span class="entry__read">Leer guía →</span>
+    </div>
+  </div>
+</a>
