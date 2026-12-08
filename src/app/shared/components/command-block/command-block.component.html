@@ -1,0 +1,12 @@
+<div class="rb-code-paper cmd">
+  <pre class="cmd__pre"><code><span class="cmd__prompt" aria-hidden="true">$ </span>{{ command() }}</code></pre>
+  <button
+    type="button"
+    class="cmd__btn"
+    [class.cmd__btn--copied]="copied()"
+    (click)="copy()"
+    [attr.aria-label]="copied() ? 'Comando copiado' : 'Copiar comando'"
+  >
+    {{ copied() ? 'Copiado ✓' : 'Copiar' }}
+  </button>
+</div>

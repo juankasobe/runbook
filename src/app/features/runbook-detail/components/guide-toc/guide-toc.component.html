@@ -1,0 +1,16 @@
+<aside class="toc" aria-label="En esta guía">
+  <h2 class="toc__heading">En esta guía</h2>
+  <nav class="toc__nav">
+    <a class="toc__link" href="#sec-symptom">Síntoma</a>
+    <a class="toc__link" href="#sec-root-cause">Causa raíz</a>
+    @for (step of steps(); track step.order) {
+      <a
+        class="toc__link toc__link--step"
+        [class.toc__link--done]="isCompleted(step.order)"
+        [href]="'#step-' + step.order"
+      >
+        {{ step.order }}. {{ step.title }}
+      </a>
+    }
+  </nav>
+</aside>

@@ -1,0 +1,85 @@
+<div class="rb-container detail">
+  @if (runbook(); as item) {
+    <div class="detail__layout">
+      <article class="detail__article">
+        <div class="detail__top-row">
+          <a class="detail__back" routerLink="/">
+            <span aria-hidden="true">←</span>
+            <span>Volver al índice</span>
+          </a>
+          @if (formattedDate()) {
+            <time class="detail__date" [attr.datetime]="item.updatedAt">
+              Actualizado el {{ formattedDate() }}
+            </time>
+          }
+        </div>
+
+        <header class="detail__header">
+          <div class="detail__eyebrow">
+            <span class="detail__category">{{ item.category }}</span>
+            <span aria-hidden="true">·</span>
+            <span class="rb-mono detail__slug">/runbooks/{{ item.slug }}</span>
+          </div>
+
+          <h1 class="detail__title rb-serif">{{ item.title }}</h1>
+
+          @if (item.tags.length > 0) {
+            <div class="detail__tags">
+              @for (tag of item.tags; track tag) {
+                <span class="rb-mono detail__tag">#{{ tag }}</span>
+              }
+            </div>
+          }
+        </header>
+
+        <section class="detail__diagnostics" aria-label="Diagnóstico inicial">
+          <div id="sec-symptom" class="rb-callout rb-callout--ochre">
+            <h2 class="detail__callout-label detail__callout-label--ochre">Síntoma observado</h2>
+            <p class="detail__callout-text">{{ item.symptom }}</p>
+          </div>
+
+          <div id="sec-root-cause" class="rb-callout rb-callout--accent">
+            <h2 class="detail__callout-label detail__callout-label--accent">Causa raíz</h2>
+            <p class="detail__callout-text">{{ item.rootCause }}</p>
+          </div>
+        </section>
+
+        <app-step-checklist
+          [steps]="item.steps"
+          [checkedOrders]="checkedOrders()"
+          (toggleStep)="onToggleStep($event)"
+          (resetChecklist)="onResetChecklist()"
+        />
+
+        <footer class="detail__footer">
+          <div>
+            <p class="detail__footer-title">¿Esta guía resolvió el incidente?</p>
+            <p class="detail__footer-sub">Ayuda a priorizar las notas más confiables en el índice.</p>
+          </div>
+
+          <button
+            type="button"
+            class="rb-btn detail__helpful-btn"
+            [class.detail__helpful-btn--voted]="hasVoted()"
+            [disabled]="hasVoted() || voting()"
+            (click)="markHelpful()"
+          >
+            <span>{{ hasVoted() ? '¡Gracias por tu voto!' : 'Sí, fue útil' }}</span>
+            <span class="rb-mono detail__helpful-count">{{ item.helpfulCount }}</span>
+          </button>
+        </footer>
+      </article>
+
+      <div class="detail__toc">
+        <app-guide-toc [steps]="item.steps" [checkedOrders]="checkedOrders()" />
+      </div>
+    </div>
+  } @else {
+    <app-empty-state
+      title="Guía no encontrada"
+      description="El runbook solicitado no existe o todavía se encuentra en borrador."
+      actionLabel="Volver al índice"
+      (action)="goToCatalog()"
+    />
+  }
+</div>

@@ -1,0 +1,141 @@
+.checklist__header {
+  padding-bottom: 0.9rem;
+}
+
+.checklist__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.checklist__heading {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--rb-ink);
+}
+
+.checklist__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.8rem;
+}
+
+.checklist__progress-text {
+  color: var(--rb-sage);
+  font-weight: 500;
+}
+
+.checklist__reset {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--rb-ink-3);
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--rb-ink);
+  }
+}
+
+.checklist__bar {
+  margin-top: 0.65rem;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--rb-rule);
+  overflow: hidden;
+}
+
+.checklist__bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--rb-sage);
+  transition: width 260ms ease;
+}
+
+.checklist__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rb-rule);
+}
+
+.step {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rb-rule);
+}
+
+.step__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.step__check {
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: var(--rb-radius-sm);
+  border: 1px solid var(--rb-rule-strong);
+  background-color: var(--rb-paper);
+  color: var(--rb-ink-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+
+  &:hover {
+    border-color: var(--rb-sage);
+  }
+
+  &--done {
+    background-color: var(--rb-sage);
+    border-color: var(--rb-sage);
+    color: var(--rb-paper);
+  }
+}
+
+.step__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.step__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--rb-ink);
+  transition: opacity 150ms ease;
+
+  &--done {
+    text-decoration: line-through;
+    opacity: 0.65;
+  }
+}
+
+.step__detail {
+  margin: 0.3rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--rb-ink-2);
+}
+
+.step__command {
+  margin-top: 0.85rem;
+  margin-left: 2.45rem;
+}
+
+@media (max-width: 640px) {
+  .step__command {
+    margin-left: 0;
+  }
+}

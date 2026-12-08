@@ -1,0 +1,52 @@
+<section class="checklist" aria-label="Pasos de resolución">
+  <div class="checklist__header">
+    <div class="checklist__title-row">
+      <h2 class="checklist__heading rb-serif">Pasos de resolución</h2>
+      <div class="checklist__meta">
+        <span class="rb-mono checklist__progress-text">
+          {{ completedCount() }} de {{ steps().length }} verificados
+        </span>
+        @if (completedCount() > 0) {
+          <button type="button" class="checklist__reset" (click)="resetChecklist.emit()">
+            Reiniciar
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="checklist__bar" role="progressbar" [attr.aria-valuenow]="progressPercent()" aria-valuemin="0" aria-valuemax="100">
+      <div class="checklist__bar-fill" [style.width.%]="progressPercent()"></div>
+    </div>
+  </div>
+
+  <ol class="checklist__list">
+    @for (step of steps(); track step.order) {
+      @let done = isChecked(step.order);
+      <li class="step" [id]="'step-' + step.order">
+        <div class="step__row">
+          <button
+            type="button"
+            class="step__check"
+            [class.step__check--done]="done"
+            [attr.aria-pressed]="done"
+            [attr.aria-label]="done ? 'Marcar paso ' + step.order + ' como pendiente' : 'Marcar paso ' + step.order + ' como completado'"
+            (click)="toggleStep.emit(step.order)"
+          >
+            {{ done ? '✓' : step.order }}
+          </button>
+
+          <div class="step__body">
+            <h3 class="step__title" [class.step__title--done]="done">{{ step.title }}</h3>
+            <p class="step__detail">{{ step.detail }}</p>
+          </div>
+        </div>
+
+        @if (step.command) {
+          <div class="step__command">
+            <app-command-block [command]="step.command" />
+          </div>
+        }
+      </li>
+    }
+  </ol>
+</section>

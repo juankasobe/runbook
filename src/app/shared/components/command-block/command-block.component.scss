@@ -1,0 +1,47 @@
+.cmd {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+}
+
+.cmd__pre {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+}
+
+.cmd__prompt {
+  color: var(--rb-accent);
+  user-select: none;
+}
+
+.cmd__btn {
+  flex-shrink: 0;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--rb-radius-sm);
+  border: 1px solid var(--rb-rule-strong);
+  background-color: var(--rb-paper);
+  color: var(--rb-ink-2);
+  font-family: var(--rb-font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+
+  &:hover {
+    color: var(--rb-ink);
+    border-color: var(--rb-ink-3);
+  }
+
+  &--copied {
+    background-color: var(--rb-sage-soft);
+    border-color: var(--rb-sage);
+    color: var(--rb-sage);
+  }
+}
