@@ -1,38 +1,56 @@
-# Runbook — IT & Odoo Knowledge Base
+# Runbook
 
-A searchable troubleshooting knowledge base and runbook catalog for IT support, infrastructure incidents, and Odoo ERP implementations.
+**Runbook** is an IT & Odoo operational knowledge base built with **Angular 19** and **Firebase** (Cloud Firestore + Firebase Auth). It pairs a warm, editorial Paper & Espresso reading experience with an isolated portfolio Demo Mode and strict Firestore Security Rules.
 
-## Tech Stack
+## Key Features
 
-- **Frontend:** Angular 19 (standalone components, SCSS, client-side routing)
-- **Database & Auth:** Firebase Firestore & Firebase Authentication
-- **Hosting:** Netlify (`netlify.toml` preconfigured for SPA routing)
+- **Public Catalog (`/`)**: Instant accent-insensitive filtering across titles, symptoms, root causes, commands, categories (`Odoo`, `Network`, `Hardware`, `Software`), and tags, with keyboard shortcuts (`/` to search, `Esc` to clear) and newest-first ordering.
+- **Interactive Guide Detail (`/runbooks/:slug`)**: Editorial callouts for symptom and root cause, persistent step-by-step progress checklist, copyable paper command blocks, sticky marginalia table of contents, and single-vote session-guarded `Útil` feedback.
+- **Admin Studio (`/admin`)**: Protected by Google Sign-In (`soberonjuandev@gmail.com`) for live Firestore management, plus a 1-click **Demo Mode** stored purely in browser `localStorage` / `sessionStorage` so reviewers can explore CRUD and step reordering safely without touching production data.
+- **Warm Editorial Theme**: Light Paper (`#FAF8F2`) default with Espresso Dark (`#171513`) toggle persisted in `localStorage` and reduced-motion accessibility support.
 
-## Prerequisites
+## Architecture (Ports & Adapters)
 
-- **Node.js 22 LTS** (recommended for Angular 19 compatibility; Netlify builds are pinned to Node 22)
-- npm 10+
+UI features depend only on `InjectionToken` ports (`RUNBOOK_REPOSITORY`, `AUTH_PORT`), decoupled from data adapters:
 
-## Local Setup
+- `src/app/core/ports/` — Domain contracts (`RunbookRepository`, `AuthPort`)
+- `src/app/core/adapters/` — `FirestoreRunbookRepository` (using `firebase/firestore/lite`), `FirebaseAuthAdapter`, `LocalRunbookRepository`, `LocalAuthAdapter`
+- `src/app/core/utils/` — Pure functions (`slugify`, `ensureUniqueSlug`, `filterRunbooks`, `extractTagCounts`)
+- `src/app/features/` — Lazy-loaded feature routes (`catalog`, `runbook-detail`, `admin`)
+- `src/styles/` — Design tokens (`_tokens.scss`), typography/base (`_base.scss`), and editorial primitives (`_editorial.scss`)
 
-1. Initialize Git (if starting fresh):
-   ```bash
-   git init
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the local dev server:
-   ```bash
-   npm start
-   ```
-4. Open `http://localhost:4200/` in your browser.
+## Security Model
 
-## Firebase & Next Steps
+1. **Firestore Security Rules (`firestore.rules`)**:
+   - Default deny on `/{document=**}`.
+   - Public reads restricted strictly to `status == 'published'` (`draft` documents are unreadable without verified admin auth).
+   - Admin `create` / `update` / `delete` enforce full 11-field schema validation, bounded string/list lengths, immutable `createdAt`, and verified admin email/claim check.
+   - Public `helpfulCount` votes are restricted to published runbooks and must modify **only** `helpfulCount` by exactly `+1`.
+2. **Demo Mode Isolation**: Demo Mode delegates exclusively to `LocalRunbookRepository` (`localStorage`) and never authenticates against Firebase or writes to Firestore.
+3. **Web & Netlify Hardening (`netlify.toml`)**: Enforces `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy: same-origin-allow-popups` (for Google Sign-In popups), and `Strict-Transport-Security`, plus Angular template binding (no `[innerHTML]`).
 
-Firebase configuration placeholders live in:
-- `src/environments/environment.ts`
-- `src/environments/environment.development.ts`
+## Commands
 
-Leave real secrets out of source control until your Firebase project is linked. See [docs/mvp-blueprint.md](docs/mvp-blueprint.md) for the data model, Firestore rules plan, MVP views, and deployment checklist.
+```bash
+# Development server
+npm start
+
+# Production build (outputs to dist/runbook/browser)
+npm run build
+
+# Unit & component integration tests (Jasmine + Karma)
+npx ng test --watch=false --browsers=ChromeHeadless
+
+# Firestore Security Rules suite against local Firestore Emulator
+npm run test:rules
+
+# Deploy Firestore rules and composite indexes
+npx -y firebase-tools@latest deploy --only firestore
+```
+
+## Deployment Checklist
+
+1. In Firebase Console (`runbook-kb-soberon` > **Authentication > Sign-in method**), enable **Google** sign-in.
+2. Push this repository to GitHub and connect it to Netlify (`netlify.toml` configures build, SPA fallback, and security headers automatically).
+3. Add your production Netlify domain (alongside `localhost`) under **Firebase Console > Authentication > Settings > Authorized domains**.
+4. Log in to `/admin` with your authorized Google account and click **Cargar guías iniciales** if the Firestore collection starts empty.
