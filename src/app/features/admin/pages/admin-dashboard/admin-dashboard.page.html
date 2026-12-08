@@ -1,0 +1,141 @@
+<div class="rb-container dashboard">
+  <section class="demo-banner" aria-label="Estado del modo demo">
+    <div class="demo-banner__copy">
+      <div class="demo-banner__title">Modo Demo local · Cambios guardados en tu navegador</div>
+      <p class="demo-banner__desc">
+        Los cambios persisten en <span class="rb-mono">localStorage</span> sin modificar datos productivos.
+      </p>
+    </div>
+
+    <div class="demo-banner__actions">
+      @if (confirmingReset()) {
+        <button type="button" class="rb-btn rb-btn--primary demo-banner__btn" (click)="confirmResetDemo()">
+          Confirmar restauración
+        </button>
+        <button type="button" class="rb-btn rb-btn--subtle demo-banner__btn" (click)="cancelResetDemo()">
+          Cancelar
+        </button>
+      } @else {
+        <button type="button" class="rb-btn demo-banner__btn" (click)="requestResetDemo()">
+          Restaurar datos demo
+        </button>
+      }
+
+      <button type="button" class="rb-btn rb-btn--subtle demo-banner__btn" (click)="signOut()">
+        Cerrar sesión
+      </button>
+    </div>
+  </section>
+
+  <header class="dashboard__header">
+    <div>
+      <h1 class="dashboard__title rb-serif">Notas registradas</h1>
+      <p class="dashboard__summary">
+        {{ publishedCount() }} {{ publishedCount() === 1 ? 'publicada' : 'publicadas' }} ·
+        {{ draftCount() }} {{ draftCount() === 1 ? 'borrador' : 'borradores' }}
+      </p>
+    </div>
+
+    <a class="rb-btn rb-btn--primary" routerLink="/admin/new">+ Nueva guía</a>
+  </header>
+
+  <div class="dashboard__toolbar">
+    <div class="status-tabs" role="tablist" aria-label="Filtrar por estado">
+      <button
+        type="button"
+        role="tab"
+        class="status-tabs__btn"
+        [class.status-tabs__btn--active]="statusFilter() === 'all'"
+        [attr.aria-selected]="statusFilter() === 'all'"
+        (click)="setStatusFilter('all')"
+      >
+        Todos ({{ allRunbooks().length }})
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="status-tabs__btn"
+        [class.status-tabs__btn--active]="statusFilter() === 'published'"
+        [attr.aria-selected]="statusFilter() === 'published'"
+        (click)="setStatusFilter('published')"
+      >
+        Publicados ({{ publishedCount() }})
+      </button>
+      <button
+        type="button"
+        role="tab"
+        class="status-tabs__btn"
+        [class.status-tabs__btn--active]="statusFilter() === 'draft'"
+        [attr.aria-selected]="statusFilter() === 'draft'"
+        (click)="setStatusFilter('draft')"
+      >
+        Borradores ({{ draftCount() }})
+      </button>
+    </div>
+
+    <div class="dashboard__search-wrap">
+      <label for="admin-search" class="sr-only">Buscar notas</label>
+      <input
+        id="admin-search"
+        type="search"
+        class="dashboard__search"
+        placeholder="Filtrar por título, categoría o etiqueta..."
+        [value]="searchQuery()"
+        (input)="onSearchInput($event)"
+      />
+    </div>
+  </div>
+
+  @if (filteredRunbooks().length > 0) {
+    <div class="notes-list" role="list">
+      @for (item of filteredRunbooks(); track item.id) {
+        <article class="note-row" role="listitem">
+          <div class="note-row__info">
+            <div class="note-row__eyebrow">
+              <span class="note-row__cat">{{ item.category }}</span>
+              <span aria-hidden="true">·</span>
+              <span>{{ item.steps.length }} {{ item.steps.length === 1 ? 'paso' : 'pasos' }}</span>
+              <span
+                class="rb-badge"
+                [class.rb-badge--sage]="item.status === 'published'"
+                [class.rb-badge--ochre]="item.status === 'draft'"
+              >
+                {{ item.status === 'published' ? 'Publicado' : 'Borrador' }}
+              </span>
+            </div>
+            <h2 class="note-row__title">{{ item.title }}</h2>
+          </div>
+
+          <div class="note-row__actions">
+            @if (pendingDeleteId() === item.id) {
+              <button type="button" class="rb-btn rb-btn--primary note-row__btn" (click)="confirmDelete(item.id)">
+                Confirmar borrado
+              </button>
+              <button type="button" class="rb-btn rb-btn--subtle note-row__btn" (click)="cancelDelete()">
+                Cancelar
+              </button>
+            } @else {
+              <button type="button" class="rb-btn rb-btn--subtle note-row__btn" (click)="toggleStatus(item.id)">
+                {{ item.status === 'published' ? 'Pasar a borrador' : 'Publicar' }}
+              </button>
+              <a class="rb-btn note-row__btn" [routerLink]="['/admin/edit', item.id]">Editar</a>
+              @if (item.status === 'published') {
+                <a class="rb-btn rb-btn--subtle note-row__btn" [routerLink]="['/runbooks', item.slug]">Ver</a>
+              }
+              <button type="button" class="rb-btn rb-btn--subtle note-row__btn" (click)="requestDelete(item.id)">
+                Eliminar
+              </button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <app-empty-state
+      title="No hay notas con ese criterio"
+      description="Probá cambiar el filtro de estado o limpiar el texto de búsqueda."
+      actionLabel="Mostrar todas"
+      (action)="clearSearchAndFilter()"
+    />
+  }
+</div>

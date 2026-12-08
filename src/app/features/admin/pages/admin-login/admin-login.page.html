@@ -1,0 +1,27 @@
+<div class="rb-container login-wrap">
+  <section class="login-card" aria-labelledby="login-heading">
+    <span class="login-card__eyebrow">Estudio de edición</span>
+    <h1 id="login-heading" class="login-card__title rb-serif">Acceso al cuaderno</h1>
+    <p class="login-card__desc">
+      Explorá el flujo completo de creación, ordenamiento de pasos y publicación en modo Demo.
+      Los cambios se guardan únicamente en el almacenamiento local de tu navegador.
+    </p>
+
+    <button
+      type="button"
+      class="rb-btn rb-btn--primary login-card__cta"
+      [disabled]="entering()"
+      (click)="enterDemoMode()"
+    >
+      {{ entering() ? 'Ingresando...' : 'Entrar en modo Demo' }}
+    </button>
+
+    <p class="login-card__note">
+      En producción: autenticación real con Firebase Auth y reglas de Firestore.
+    </p>
+
+    <div class="login-card__back">
+      <a class="login-card__link" routerLink="/">← Volver al índice</a>
+    </div>
+  </section>
+</div>

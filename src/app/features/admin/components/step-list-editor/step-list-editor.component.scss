@@ -1,0 +1,89 @@
+.steps-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.steps-editor__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.step-card {
+  padding: 1rem;
+  border-radius: var(--rb-radius-md);
+  border: 1px solid var(--rb-rule);
+  background-color: var(--rb-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.step-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.step-card__index {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--rb-accent);
+}
+
+.step-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.step-card__icon-btn,
+.step-card__remove-btn {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.78rem;
+}
+
+.step-card__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.step-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.step-field__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--rb-ink-2);
+}
+
+.step-field__input {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--rb-radius-sm);
+  border: 1px solid var(--rb-rule-strong);
+  background-color: var(--rb-surface);
+  color: var(--rb-ink);
+  font-size: 0.88rem;
+}
+
+.step-field__textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.step-field__error {
+  font-size: 0.76rem;
+  color: var(--rb-accent);
+}
+
+.steps-editor__add {
+  align-self: flex-start;
+}

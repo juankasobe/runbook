@@ -1,0 +1,103 @@
+.editor-wrap {
+  padding-top: 2rem;
+  max-width: 820px;
+}
+
+.editor-head {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rb-rule);
+}
+
+.editor-back {
+  font-size: 0.84rem;
+  color: var(--rb-ink-2);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--rb-ink);
+    text-decoration: underline;
+  }
+}
+
+.editor-title {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  font-weight: 600;
+  color: var(--rb-ink);
+}
+
+.editor-form {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.editor-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.editor-subheading {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--rb-ink);
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  &--full {
+    grid-column: 1 / -1;
+  }
+}
+
+.field__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--rb-ink-2);
+}
+
+.field__input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--rb-radius-md);
+  border: 1px solid var(--rb-rule-strong);
+  background-color: var(--rb-surface);
+  color: var(--rb-ink);
+  font-size: 0.9rem;
+}
+
+.field__textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.field__error {
+  font-size: 0.78rem;
+  color: var(--rb-accent);
+}
+
+.editor-actions {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rb-rule);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

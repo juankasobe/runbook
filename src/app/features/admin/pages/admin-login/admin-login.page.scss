@@ -1,0 +1,70 @@
+.login-wrap {
+  padding-top: 3.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 2rem;
+  border-radius: var(--rb-radius-lg);
+  border: 1px solid var(--rb-rule-strong);
+  background-color: var(--rb-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.login-card__eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rb-accent);
+}
+
+.login-card__title {
+  margin: 0;
+  font-size: 1.85rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--rb-ink);
+}
+
+.login-card__desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--rb-ink-2);
+}
+
+.login-card__cta {
+  width: 100%;
+  padding-block: 0.7rem;
+  margin-top: 0.35rem;
+}
+
+.login-card__note {
+  margin: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--rb-ink-3);
+}
+
+.login-card__back {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rb-rule);
+  text-align: center;
+}
+
+.login-card__link {
+  font-size: 0.84rem;
+  color: var(--rb-ink-2);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--rb-ink);
+    text-decoration: underline;
+  }
+}

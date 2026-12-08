@@ -1,0 +1,85 @@
+<div class="steps-editor">
+  <div class="steps-editor__list">
+    @for (stepGroup of stepsArray().controls; track stepGroup; let i = $index) {
+      <div class="step-card" [formGroup]="stepGroup">
+        <div class="step-card__head">
+          <span class="rb-mono step-card__index">Paso #{{ i + 1 }}</span>
+
+          <div class="step-card__actions">
+            <button
+              type="button"
+              class="rb-btn rb-btn--subtle step-card__icon-btn"
+              [disabled]="i === 0"
+              aria-label="Subir paso"
+              (click)="moveStep.emit({ from: i, to: i - 1 })"
+            >
+              ↑
+            </button>
+            <button
+              type="button"
+              class="rb-btn rb-btn--subtle step-card__icon-btn"
+              [disabled]="i === stepsArray().length - 1"
+              aria-label="Bajar paso"
+              (click)="moveStep.emit({ from: i, to: i + 1 })"
+            >
+              ↓
+            </button>
+            <button
+              type="button"
+              class="rb-btn rb-btn--subtle step-card__remove-btn"
+              [disabled]="stepsArray().length <= 1"
+              (click)="removeStep.emit(i)"
+            >
+              Quitar
+            </button>
+          </div>
+        </div>
+
+        <div class="step-card__fields">
+          <div class="step-field">
+            <label class="step-field__label" [for]="'step-title-' + i">Título del paso *</label>
+            <input
+              [id]="'step-title-' + i"
+              type="text"
+              class="step-field__input"
+              formControlName="title"
+              placeholder="Ej. Inspeccionar el puerto 8069 con ss"
+            />
+            @if (hasError(stepGroup, 'title')) {
+              <span class="step-field__error">Ingresá un título para este paso.</span>
+            }
+          </div>
+
+          <div class="step-field">
+            <label class="step-field__label" [for]="'step-detail-' + i">Detalle *</label>
+            <textarea
+              [id]="'step-detail-' + i"
+              rows="2"
+              class="step-field__input step-field__textarea"
+              formControlName="detail"
+              placeholder="Explicá qué validar y qué riesgo evitar en este paso."
+            ></textarea>
+            @if (hasError(stepGroup, 'detail')) {
+              <span class="step-field__error">Agregá el detalle técnico del paso.</span>
+            }
+          </div>
+
+          <div class="step-field">
+            <label class="step-field__label" [for]="'step-cmd-' + i">Comando (opcional)</label>
+            <input
+              [id]="'step-cmd-' + i"
+              type="text"
+              class="step-field__input rb-mono"
+              formControlName="command"
+              placeholder="Ej. sudo systemctl reload odoo17"
+            />
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <button type="button" class="rb-btn rb-btn--subtle steps-editor__add" (click)="addStep.emit()">
+    + Agregar paso
+  </button>
+</div>

@@ -1,0 +1,121 @@
+<div class="rb-container editor-wrap">
+  @if (notFound()) {
+    <app-empty-state
+      title="Guía no encontrada"
+      description="El identificador solicitado no existe en el cuaderno."
+      actionLabel="Volver al panel"
+      (action)="backToDashboard()"
+    />
+  } @else {
+    <div class="editor-head">
+      <a class="editor-back" routerLink="/admin">← Volver al panel</a>
+      <h1 class="editor-title rb-serif">
+        {{ isEditMode() ? 'Editar guía' : 'Nueva guía operativa' }}
+      </h1>
+    </div>
+
+    <form class="editor-form" [formGroup]="form" (ngSubmit)="save()">
+      <section class="editor-section">
+        <div class="editor-grid">
+          <div class="field field--full">
+            <label class="field__label" for="rb-title">Título *</label>
+            <input
+              id="rb-title"
+              type="text"
+              class="field__input"
+              formControlName="title"
+              placeholder="Ej. Odoo: bloqueo del plan de cuentas tras el cierre fiscal"
+            />
+            @if (hasError('title')) {
+              <span class="field__error">Ingresá un título descriptivo (mínimo 4 caracteres).</span>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="rb-slug">Slug de URL (opcional)</label>
+            <input
+              id="rb-slug"
+              type="text"
+              class="field__input rb-mono"
+              formControlName="slug"
+              [placeholder]="slugPreview()"
+            />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="rb-category">Categoría *</label>
+            <select id="rb-category" class="field__input" formControlName="category">
+              @for (cat of categories; track cat) {
+                <option [value]="cat">{{ cat }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="rb-tags">Etiquetas (separadas por coma)</label>
+            <input
+              id="rb-tags"
+              type="text"
+              class="field__input rb-mono"
+              formControlName="tagsInput"
+              placeholder="odoo-17, contabilidad, permisos"
+            />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="rb-status">Estado de publicación *</label>
+            <select id="rb-status" class="field__input" formControlName="status">
+              <option value="draft">Borrador (solo visible en Admin)</option>
+              <option value="published">Publicado (visible en el índice)</option>
+            </select>
+          </div>
+
+          <div class="field field--full">
+            <label class="field__label" for="rb-symptom">Síntoma observado *</label>
+            <textarea
+              id="rb-symptom"
+              rows="2"
+              class="field__input field__textarea"
+              formControlName="symptom"
+              placeholder="Error visible o comportamiento reportado por el usuario."
+            ></textarea>
+            @if (hasError('symptom')) {
+              <span class="field__error">Describí el síntoma observado (mínimo 8 caracteres).</span>
+            }
+          </div>
+
+          <div class="field field--full">
+            <label class="field__label" for="rb-root-cause">Causa raíz *</label>
+            <textarea
+              id="rb-root-cause"
+              rows="2"
+              class="field__input field__textarea"
+              formControlName="rootCause"
+              placeholder="Causa técnica subyacente confirmada."
+            ></textarea>
+            @if (hasError('rootCause')) {
+              <span class="field__error">Explicá la causa raíz (mínimo 8 caracteres).</span>
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="editor-section">
+        <h2 class="editor-subheading rb-serif">Pasos de resolución</h2>
+        <app-step-list-editor
+          [stepsArray]="stepsArray"
+          (addStep)="addStep()"
+          (removeStep)="removeStep($event)"
+          (moveStep)="moveStep($event)"
+        />
+      </section>
+
+      <div class="editor-actions">
+        <a class="rb-btn rb-btn--subtle" routerLink="/admin">Cancelar</a>
+        <button type="submit" class="rb-btn rb-btn--primary" [disabled]="saving()">
+          {{ saving() ? 'Guardando...' : isEditMode() ? 'Guardar cambios' : 'Crear guía' }}
+        </button>
+      </div>
+    </form>
+  }
+</div>
