@@ -1,10 +1,12 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { LocalAuthAdapter } from '../../../../core/adapters/local-auth.adapter';
 import { LocalRunbookRepository } from '../../../../core/adapters/local-runbook.repository';
 import { SEED_RUNBOOKS } from '../../../../core/data/seed-runbooks';
-import { AUTH_PORT } from '../../../../core/ports/auth.port';
-import { RUNBOOK_REPOSITORY } from '../../../../core/ports/runbook.repository';
+import { AuthSession, Runbook } from '../../../../core/models/runbook.model';
+import { AUTH_PORT, AuthPort } from '../../../../core/ports/auth.port';
+import { RUNBOOK_REPOSITORY, RunbookRepository } from '../../../../core/ports/runbook.repository';
 import { AdminDashboardPageComponent } from './admin-dashboard.page';
 
 describe('AdminDashboardPageComponent', () => {
@@ -77,5 +79,61 @@ describe('AdminDashboardPageComponent', () => {
     fixture.detectChanges();
 
     expect(el.querySelectorAll('.note-row').length).toBe(SEED_RUNBOOKS.length);
+  });
+
+  it('shows Firebase banner and triggers seedInitialData when remote collection is empty', async () => {
+    const seedSpy = jasmine.createSpy('seedInitialData').and.resolveTo();
+    const emptyItems = signal<readonly Runbook[]>([]);
+    const fbSession = signal<AuthSession | null>({
+      mode: 'firebase',
+      displayName: 'Admin',
+      email: 'soberonjuandev@gmail.com',
+      isAdmin: true,
+    });
+
+    const stubRepo: RunbookRepository = {
+      runbooks: emptyItems.asReadonly(),
+      getPublished: () => [],
+      getBySlug: () => undefined,
+      getById: () => undefined,
+      create: async () => SEED_RUNBOOKS[0],
+      update: async () => SEED_RUNBOOKS[0],
+      delete: async () => undefined,
+      toggleStatus: async () => SEED_RUNBOOKS[0],
+      incrementHelpful: async () => SEED_RUNBOOKS[0],
+      seedInitialData: seedSpy,
+    };
+
+    const stubAuth: AuthPort = {
+      session: fbSession.asReadonly(),
+      isAuthenticated: signal(true).asReadonly(),
+      supportsGoogleSignIn: true,
+      signInDemo: async () => ({ mode: 'demo', displayName: 'Modo Demo', isAdmin: true }),
+      signOut: async () => undefined,
+    };
+
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [AdminDashboardPageComponent],
+      providers: [
+        provideRouter([]),
+        { provide: RUNBOOK_REPOSITORY, useValue: stubRepo },
+        { provide: AUTH_PORT, useValue: stubAuth },
+      ],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(AdminDashboardPageComponent);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.textContent).toContain('Conectado a Firebase · soberonjuandev@gmail.com');
+
+    const seedBtn = Array.from(el.querySelectorAll('.demo-banner__btn')).find((btn) =>
+      btn.textContent?.includes('Cargar guías iniciales'),
+    ) as HTMLButtonElement;
+    seedBtn.click();
+    await fixture.whenStable();
+
+    expect(seedSpy).toHaveBeenCalledTimes(1);
   });
 });

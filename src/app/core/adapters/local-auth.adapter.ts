@@ -13,6 +13,7 @@ export class LocalAuthAdapter implements AuthPort {
 
   readonly session = this.sessionSignal.asReadonly();
   readonly isAuthenticated = computed(() => this.sessionSignal() !== null);
+  readonly supportsGoogleSignIn = false;
 
   async signInDemo(): Promise<AuthSession> {
     const demoSession: AuthSession = {

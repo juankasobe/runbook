@@ -59,7 +59,13 @@
         </div>
       </header>
 
-      @if (filteredRunbooks().length > 0) {
+      @if (loadError(); as error) {
+        <div class="rb-callout rb-callout--accent catalog__status" role="alert">
+          {{ error }}
+        </div>
+      } @else if (isLoading() && publishedRunbooks().length === 0) {
+        <p class="catalog__loading">Cargando guías...</p>
+      } @else if (filteredRunbooks().length > 0) {
         <div class="catalog__list" role="list">
           @for (item of filteredRunbooks(); track item.id) {
             <div role="listitem">

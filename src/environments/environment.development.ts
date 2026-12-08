@@ -2,7 +2,7 @@ import type { AppEnvironment } from './environment';
 
 export const environment: AppEnvironment = {
   production: false,
-  dataSource: 'local',
+  dataSource: 'firebase',
   adminEmail: 'soberonjuandev@gmail.com',
   firebase: {
     apiKey: 'AIzaSyDnO6J9E_ZB66kI6KL4PHhaICj5NmOZZsA',

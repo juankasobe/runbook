@@ -105,6 +105,17 @@
   color: var(--rb-ink-3);
 }
 
+.catalog__loading {
+  padding: 2.5rem 0;
+  font-size: 0.92rem;
+  color: var(--rb-ink-3);
+}
+
+.catalog__status {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}
+
 @media (max-width: 768px) {
   .catalog {
     padding-top: 1.25rem;

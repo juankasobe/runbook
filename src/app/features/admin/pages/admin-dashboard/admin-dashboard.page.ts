@@ -7,7 +7,7 @@ import { EmptyStateComponent } from '../../../../shared/components/empty-state/e
 
 export type AdminStatusFilter = 'all' | RunbookStatus;
 
-/** Admin workspace listing published/draft runbooks with inline delete and demo reset confirmations. */
+/** Admin workspace listing published/draft runbooks with inline delete and seed/demo controls. */
 @Component({
   selector: 'app-admin-dashboard-page',
   imports: [RouterLink, EmptyStateComponent],
@@ -24,8 +24,12 @@ export class AdminDashboardPageComponent {
   protected readonly searchQuery = signal('');
   protected readonly pendingDeleteId = signal<string | null>(null);
   protected readonly confirmingReset = signal(false);
+  protected readonly seeding = signal(false);
+  protected readonly actionError = signal<string | null>(null);
 
   protected readonly allRunbooks = this.repository.runbooks;
+  protected readonly isFirebaseSession = computed(() => this.auth.session()?.mode === 'firebase');
+  protected readonly sessionEmail = computed(() => this.auth.session()?.email ?? '');
 
   protected readonly publishedCount = computed(
     () => this.allRunbooks().filter((item) => item.status === 'published').length,
@@ -68,7 +72,12 @@ export class AdminDashboardPageComponent {
   }
 
   protected async toggleStatus(id: string): Promise<void> {
-    await this.repository.toggleStatus(id);
+    this.actionError.set(null);
+    try {
+      await this.repository.toggleStatus(id);
+    } catch {
+      this.actionError.set('No se pudo actualizar el estado de la guía.');
+    }
   }
 
   protected requestDelete(id: string): void {
@@ -80,8 +89,13 @@ export class AdminDashboardPageComponent {
   }
 
   protected async confirmDelete(id: string): Promise<void> {
-    await this.repository.delete(id);
-    this.pendingDeleteId.set(null);
+    this.actionError.set(null);
+    try {
+      await this.repository.delete(id);
+      this.pendingDeleteId.set(null);
+    } catch {
+      this.actionError.set('No se pudo eliminar la guía.');
+    }
   }
 
   protected requestResetDemo(): void {
@@ -96,6 +110,22 @@ export class AdminDashboardPageComponent {
     await this.repository.resetDemoData?.();
     this.confirmingReset.set(false);
     this.pendingDeleteId.set(null);
+  }
+
+  protected async seedInitialData(): Promise<void> {
+    if (!this.repository.seedInitialData || this.seeding()) {
+      return;
+    }
+
+    this.actionError.set(null);
+    this.seeding.set(true);
+    try {
+      await this.repository.seedInitialData();
+    } catch {
+      this.actionError.set('No se pudieron cargar las guías iniciales en Firestore.');
+    } finally {
+      this.seeding.set(false);
+    }
   }
 
   protected async signOut(): Promise<void> {

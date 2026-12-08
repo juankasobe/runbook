@@ -5,7 +5,9 @@ import { AuthSession } from '../models/runbook.model';
 export interface AuthPort {
   readonly session: Signal<AuthSession | null>;
   readonly isAuthenticated: Signal<boolean>;
+  readonly supportsGoogleSignIn: boolean;
 
+  signInWithGoogle?(): Promise<AuthSession>;
   signInDemo(): Promise<AuthSession>;
   signOut(): Promise<void>;
 }

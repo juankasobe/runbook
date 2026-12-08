@@ -42,7 +42,12 @@
 .login-card__cta {
   width: 100%;
   padding-block: 0.7rem;
-  margin-top: 0.35rem;
+  margin-top: 0.25rem;
+}
+
+.login-card__error {
+  font-size: 0.85rem;
+  color: var(--rb-ink);
 }
 
 .login-card__note {

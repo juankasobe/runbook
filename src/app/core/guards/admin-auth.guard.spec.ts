@@ -13,6 +13,7 @@ describe('adminAuthGuard', () => {
     const stubAuth: AuthPort = {
       session: sessionSig.asReadonly(),
       isAuthenticated: signal(authenticated).asReadonly(),
+      supportsGoogleSignIn: false,
       signInDemo: async () => ({ mode: 'demo', displayName: 'Modo Demo', isAdmin: true }),
       signOut: async () => undefined,
     };

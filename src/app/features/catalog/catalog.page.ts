@@ -49,6 +49,9 @@ export class CatalogPageComponent {
     this.repository.runbooks().filter((item) => item.status === 'published'),
   );
 
+  protected readonly isLoading = computed(() => this.repository.loading?.() ?? false);
+  protected readonly loadError = computed(() => this.repository.error?.() ?? null);
+
   protected readonly filteredRunbooks = computed(() =>
     filterRunbooks(this.publishedRunbooks(), {
       query: this.query(),

@@ -1,31 +1,64 @@
 <div class="rb-container dashboard">
-  <section class="demo-banner" aria-label="Estado del modo demo">
-    <div class="demo-banner__copy">
-      <div class="demo-banner__title">Modo Demo local · Cambios guardados en tu navegador</div>
-      <p class="demo-banner__desc">
-        Los cambios persisten en <span class="rb-mono">localStorage</span> sin modificar datos productivos.
-      </p>
-    </div>
+  <section class="demo-banner" aria-label="Estado de la sesión admin">
+    @if (isFirebaseSession()) {
+      <div class="demo-banner__copy">
+        <div class="demo-banner__title">
+          Conectado a Firebase · {{ sessionEmail() }}
+        </div>
+        <p class="demo-banner__desc">
+          Las ediciones se guardan directamente en Cloud Firestore protegidas por reglas de seguridad.
+        </p>
+      </div>
 
-    <div class="demo-banner__actions">
-      @if (confirmingReset()) {
-        <button type="button" class="rb-btn rb-btn--primary demo-banner__btn" (click)="confirmResetDemo()">
-          Confirmar restauración
+      <div class="demo-banner__actions">
+        @if (allRunbooks().length === 0) {
+          <button
+            type="button"
+            class="rb-btn rb-btn--primary demo-banner__btn"
+            [disabled]="seeding()"
+            (click)="seedInitialData()"
+          >
+            {{ seeding() ? 'Cargando...' : 'Cargar guías iniciales' }}
+          </button>
+        }
+        <button type="button" class="rb-btn rb-btn--subtle demo-banner__btn" (click)="signOut()">
+          Cerrar sesión
         </button>
-        <button type="button" class="rb-btn rb-btn--subtle demo-banner__btn" (click)="cancelResetDemo()">
-          Cancelar
-        </button>
-      } @else {
-        <button type="button" class="rb-btn demo-banner__btn" (click)="requestResetDemo()">
-          Restaurar datos demo
-        </button>
-      }
+      </div>
+    } @else {
+      <div class="demo-banner__copy">
+        <div class="demo-banner__title">Modo Demo local · Cambios guardados en tu navegador</div>
+        <p class="demo-banner__desc">
+          Los cambios persisten en <span class="rb-mono">localStorage</span> sin modificar datos productivos.
+        </p>
+      </div>
 
-      <button type="button" class="rb-btn rb-btn--subtle demo-banner__btn" (click)="signOut()">
-        Cerrar sesión
-      </button>
-    </div>
+      <div class="demo-banner__actions">
+        @if (confirmingReset()) {
+          <button type="button" class="rb-btn rb-btn--primary demo-banner__btn" (click)="confirmResetDemo()">
+            Confirmar restauración
+          </button>
+          <button type="button" class="rb-btn rb-btn--subtle demo-banner__btn" (click)="cancelResetDemo()">
+            Cancelar
+          </button>
+        } @else {
+          <button type="button" class="rb-btn demo-banner__btn" (click)="requestResetDemo()">
+            Restaurar datos demo
+          </button>
+        }
+
+        <button type="button" class="rb-btn rb-btn--subtle demo-banner__btn" (click)="signOut()">
+          Cerrar sesión
+        </button>
+      </div>
+    }
   </section>
+
+  @if (actionError(); as error) {
+    <div class="rb-callout rb-callout--accent dashboard__error" role="alert">
+      {{ error }}
+    </div>
+  }
 
   <header class="dashboard__header">
     <div>
