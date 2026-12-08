@@ -15,8 +15,8 @@ Status: `in_progress`
 | --- | --- | --- | --- | --- | --- |
 | T0 | Fase 0: Design system tokens, ThemeService, and editorial AppHeader/shell | S1 | inline | done | a5c3fe5 |
 | T1 | Fase 1: Domain ports, pure utils, 8 seed runbooks, local adapters, guard, and unit tests | S2 | inline | done | 052daf7 |
-| T2 | Fase 2: Catalog page, linen sidebar, and search/filter UI | S3 | inline | pending | - |
-| T3 | Fase 3: Runbook detail page, checklist progress, command copy, and helpful vote | S4 | inline | pending | - |
+| T2 | Fase 2: Catalog page, linen sidebar, and search/filter UI | S3 | inline | done | ab7ef43 |
+| T3 | Fase 3: Runbook detail page, checklist progress, command copy, and helpful vote | S4 | inline | done | ddac7da |
 | T4 | Fase 4: Admin Demo login, dashboard, and reactive step editor | S5 | inline | pending | - |
 | T5 | Fase 5: Firebase Auth, Firestore repository, firestore.rules, and emulator tests | S6 | inline | pending | - |
 | T6 | Fase 6: Netlify security headers, production build verification, and deploy prep | S6 | inline | pending | - |
@@ -24,3 +24,4 @@ Status: `in_progress`
 ## Log
 - L1: User approved warm editorial design and authorized start + Git initialization ("empecemos y si inicia git").
 - L2: Completed Fase 0 (`a5c3fe5`) and Fase 1 (`052daf7`); 23/23 headless unit tests and production build passed.
+- L3: Completed Fase 2 (`ab7ef43`) and Fase 3 (`ddac7da`); 30/30 headless unit tests and production build (`276.63 kB` initial + lazy chunks) passed.
