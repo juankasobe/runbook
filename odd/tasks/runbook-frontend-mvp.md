@@ -1,0 +1,25 @@
+# Feature: Runbook Frontend MVP
+Branch: `feat/frontend-mvp`
+Status: `in_progress`
+
+## Specs
+- S1: Warm editorial Paper & Espresso design system (`#FAF8F2` paper light default, `#171513` espresso dark toggle, `#B54B2B` terracotta accent, `#3F6A52` sage, `#9A6B16` ochre; `Newsreader` + `Source Sans 3` + `JetBrains Mono`) implemented in native SCSS + CSS Custom Properties (`src/styles/`).
+- S2: Hexagonal ports & adapters (`RUNBOOK_REPOSITORY`, `AUTH_PORT`) backed first by `LocalRunbookRepository` (`localStorage`) and `LocalAuthAdapter` (`sessionStorage`) with 8 sanitized IT/Odoo seed runbooks in neutral professional Spanish.
+- S3: Catalog view (`/`) with left linen sidebar (categories + tags + mobile drawer), rule-separated open index, search input (`/` and `Esc` shortcuts), and live filtering.
+- S4: Detail view (`/runbooks/:slug`) with Symptom/Root Cause callouts, interactive persistent step checklist with sage progress bar, copyable paper command blocks, sticky right margin index, and Helpful vote.
+- S5: Admin Demo (`/admin/*`) with 1-click Demo login, `adminAuthGuard`, dashboard (`Publicado`/`Borrador`, reset demo data), and strongly-typed reactive step editor with `↑`/`↓` reorder.
+- S6: Firebase integration (`firestore.rules` via `firestore-rules-author`, `FirestoreRunbookRepository`, `FirebaseAuthAdapter`, composite indexes), Netlify security headers, and full unit/integration/rules test verification.
+
+## Tasks
+| ID | Task | Specs | Route | Status | Commit |
+| --- | --- | --- | --- | --- | --- |
+| T0 | Fase 0: Design system tokens, ThemeService, and editorial AppHeader/shell | S1 | inline | done | pending |
+| T1 | Fase 1: Domain ports, pure utils, 8 seed runbooks, local adapters, guard, and unit tests | S2 | inline | pending | - |
+| T2 | Fase 2: Catalog page, linen sidebar, and search/filter UI | S3 | inline | pending | - |
+| T3 | Fase 3: Runbook detail page, checklist progress, command copy, and helpful vote | S4 | inline | pending | - |
+| T4 | Fase 4: Admin Demo login, dashboard, and reactive step editor | S5 | inline | pending | - |
+| T5 | Fase 5: Firebase Auth, Firestore repository, firestore.rules, and emulator tests | S6 | inline | pending | - |
+| T6 | Fase 6: Netlify security headers, production build verification, and deploy prep | S6 | inline | pending | - |
+
+## Log
+- L1: User approved warm editorial design and authorized start + Git initialization ("empecemos y si inicia git").

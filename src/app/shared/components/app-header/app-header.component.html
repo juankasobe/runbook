@@ -1,0 +1,38 @@
+<header class="header">
+  <div class="rb-container header__inner">
+    <div class="header__brand">
+      <a class="header__logo rb-serif" routerLink="/">Runbook</a>
+      <span class="header__tagline">Cuaderno técnico de operaciones</span>
+    </div>
+
+    <div class="header__controls">
+      <nav class="header__nav" aria-label="Navegación principal">
+        <a
+          class="header__link"
+          routerLink="/"
+          routerLinkActive="header__link--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Índice
+        </a>
+        <a
+          class="header__link"
+          routerLink="/admin"
+          routerLinkActive="header__link--active"
+        >
+          Admin
+        </a>
+      </nav>
+
+      <button
+        type="button"
+        class="header__theme-btn"
+        (click)="themeService.toggle()"
+        [attr.aria-label]="themeService.isDark() ? 'Cambiar a modo papel' : 'Cambiar a modo noche espresso'"
+      >
+        <span aria-hidden="true">{{ themeService.isDark() ? '☀' : '☾' }}</span>
+        <span>{{ themeService.isDark() ? 'Modo papel' : 'Modo noche' }}</span>
+      </button>
+    </div>
+  </div>
+</header>

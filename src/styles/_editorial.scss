@@ -1,0 +1,110 @@
+.rb-container {
+  width: 100%;
+  max-width: var(--rb-max-width);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .rb-container {
+    padding-inline: 1rem;
+  }
+}
+
+.rb-callout {
+  border-radius: 0 var(--rb-radius-md) var(--rb-radius-md) 0;
+  padding: 0.9rem 1.1rem;
+}
+
+.rb-callout--ochre {
+  background-color: var(--rb-ochre-soft);
+  border-left: 3px solid var(--rb-ochre);
+}
+
+.rb-callout--accent {
+  background-color: var(--rb-accent-soft);
+  border-left: 3px solid var(--rb-accent);
+}
+
+.rb-code-paper {
+  background-color: var(--rb-surface-tint);
+  border: 1px solid var(--rb-rule);
+  border-left: 3px solid var(--rb-rule-strong);
+  border-radius: var(--rb-radius-md);
+  color: var(--rb-ink);
+  font-family: var(--rb-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.rb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--rb-radius-md);
+  border: 1px solid var(--rb-rule-strong);
+  background-color: var(--rb-sidebar);
+  color: var(--rb-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+
+  &:hover:not(:disabled) {
+    background-color: var(--rb-surface-tint);
+    border-color: var(--rb-ink-3);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.rb-btn--primary {
+  background-color: var(--rb-accent);
+  border-color: var(--rb-accent);
+  color: var(--rb-accent-ink);
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    background-color: var(--rb-accent-hover);
+    border-color: var(--rb-accent-hover);
+    color: var(--rb-accent-ink);
+  }
+}
+
+.rb-btn--subtle {
+  background-color: transparent;
+  border-color: var(--rb-rule);
+  color: var(--rb-ink-2);
+
+  &:hover:not(:disabled) {
+    background-color: var(--rb-surface-hover);
+    color: var(--rb-ink);
+  }
+}
+
+.rb-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.rb-badge--sage {
+  background-color: var(--rb-sage-soft);
+  color: var(--rb-sage);
+}
+
+.rb-badge--ochre {
+  background-color: var(--rb-ochre-soft);
+  color: var(--rb-ochre);
+}
