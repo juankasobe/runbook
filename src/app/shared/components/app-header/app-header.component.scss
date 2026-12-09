@@ -24,10 +24,18 @@
 }
 
 .header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 1.35rem;
   font-weight: 600;
   color: var(--rb-ink);
   text-decoration: none;
+}
+
+.header__mark {
+  flex-shrink: 0;
+  display: block;
 }
 
 .header__tagline {

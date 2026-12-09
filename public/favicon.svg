@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <defs>
+    <clipPath id="rb-notebook-clip">
+      <rect x="2.5" y="1.5" width="27" height="29" rx="5.5" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#rb-notebook-clip)">
+    <rect x="2.5" y="1.5" width="27" height="29" fill="#FAF8F2" />
+    <rect x="2.5" y="1.5" width="7.5" height="29" fill="#B54B2B" />
+    <line x1="10" y1="1.5" x2="10" y2="30.5" stroke="#963B20" stroke-opacity="0.35" stroke-width="1" />
+  </g>
+  <rect x="2.5" y="1.5" width="27" height="29" rx="5.5" stroke="#2B2723" stroke-width="1.5" />
+  <path d="M14 11.5 L19 16 L14 20.5" stroke="#1F1D1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M20.5 20.5 H25" stroke="#B54B2B" stroke-width="2.4" stroke-linecap="round" />
+</svg>
