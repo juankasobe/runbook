@@ -193,6 +193,21 @@ describe('RunbookEditorPageComponent', () => {
     expect(formVal.status).toBe('draft');
     expect(formVal.steps.length).toBe(2);
 
+    const stepCards = fixture.nativeElement.querySelectorAll('.step-card');
+    expect(stepCards.length).toBe(2);
+    expect((fixture.nativeElement.querySelector('#step-title-0') as HTMLInputElement).value).toBe(
+      mockAiResult.draft.steps[0].title,
+    );
+    expect((fixture.nativeElement.querySelector('#step-detail-0') as HTMLTextAreaElement).value).toBe(
+      mockAiResult.draft.steps[0].detail,
+    );
+    expect((fixture.nativeElement.querySelector('#step-cmd-0') as HTMLInputElement).value).toBe(
+      mockAiResult.draft.steps[0].command!,
+    );
+    expect((fixture.nativeElement.querySelector('#step-title-1') as HTMLInputElement).value).toBe(
+      mockAiResult.draft.steps[1].title,
+    );
+
     await comp.save();
     expect(repo.getBySlug('red-perdida-de-handshake-en-tunel-wireguard')).toBeDefined();
   });
