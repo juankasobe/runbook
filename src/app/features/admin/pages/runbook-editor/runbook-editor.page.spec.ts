@@ -1,11 +1,64 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { Router, provideRouter } from '@angular/router';
 import { LocalRunbookRepository } from '../../../../core/adapters/local-runbook.repository';
 import { SEED_RUNBOOKS } from '../../../../core/data/seed-runbooks';
+import { RunbookAiGenerateResult } from '../../../../core/models/runbook-ai.model';
+import { AuthSession } from '../../../../core/models/runbook.model';
+import { AUTH_PORT, AuthPort } from '../../../../core/ports/auth.port';
+import { RUNBOOK_AI_PORT, RunbookAiPort } from '../../../../core/ports/runbook-ai.port';
 import { RUNBOOK_REPOSITORY } from '../../../../core/ports/runbook.repository';
+import { AiDraftPanelComponent } from '../../components/ai-draft-panel/ai-draft-panel.component';
 import { RunbookEditorPageComponent } from './runbook-editor.page';
 
 describe('RunbookEditorPageComponent', () => {
+  const mockSession = signal<AuthSession | null>({
+    mode: 'firebase',
+    displayName: 'Admin',
+    email: 'soberonjuandev@gmail.com',
+    isAdmin: true,
+  });
+
+  const mockAuthPort: AuthPort = {
+    session: mockSession.asReadonly(),
+    isAuthenticated: signal(true).asReadonly(),
+    supportsGoogleSignIn: true,
+    signInDemo: async () => ({ mode: 'demo', displayName: 'Modo Demo', isAdmin: true }),
+    signOut: async () => undefined,
+    getIdToken: async () => 'test-token',
+  };
+
+  const mockAiResult: RunbookAiGenerateResult = {
+    model: 'gemini-4-hydrogen',
+    draft: {
+      title: 'Red: pérdida de handshake en túnel WireGuard',
+      category: 'Network',
+      tags: ['wireguard', 'vpn'],
+      symptom: 'El túnel deja de responder después de rotar la IP pública del enlace.',
+      rootCause: 'El endpoint DNS dinámico mantiene el registro previo en caché.',
+      steps: [
+        {
+          order: 1,
+          title: 'Revisar estado del túnel',
+          detail: 'Validá el último handshake desde el servidor.',
+          command: 'sudo wg show',
+        },
+        {
+          order: 2,
+          title: 'Reiniciar interfaz WireGuard',
+          detail: 'Reaplicá la interfaz para forzar nueva resolución DNS.',
+          command: 'sudo wg-quick down wg0 && sudo wg-quick up wg0',
+        },
+      ],
+    },
+  };
+
+  const mockAiPort: RunbookAiPort = {
+    generateDraft: async () => mockAiResult,
+    generateDemoDraft: () => ({ ...mockAiResult, model: 'demo-preview', simulated: true }),
+  };
+
   beforeEach(async () => {
     localStorage.removeItem('runbook:items:v1');
     await TestBed.configureTestingModule({
@@ -13,6 +66,8 @@ describe('RunbookEditorPageComponent', () => {
       providers: [
         provideRouter([]),
         { provide: RUNBOOK_REPOSITORY, useClass: LocalRunbookRepository },
+        { provide: AUTH_PORT, useValue: mockAuthPort },
+        { provide: RUNBOOK_AI_PORT, useValue: mockAiPort },
       ],
     }).compileComponents();
   });
@@ -98,5 +153,47 @@ describe('RunbookEditorPageComponent', () => {
     expect(updated.steps[0].title).toBe(originalSecondTitle);
     expect(updated.steps[1].title).toBe(originalFirstTitle);
     expect(updated.steps.map((s) => s.order)).toEqual([1, 2, 3]);
+  });
+
+  it('populates the reactive form when AiDraftPanelComponent emits a generated draft', async () => {
+    const repo = TestBed.inject(RUNBOOK_REPOSITORY);
+    const router = TestBed.inject(Router);
+    spyOn(router, 'navigateByUrl').and.resolveTo(true);
+
+    const fixture = TestBed.createComponent(RunbookEditorPageComponent);
+    fixture.detectChanges();
+
+    const panelDebug = fixture.debugElement.query(By.directive(AiDraftPanelComponent));
+    expect(panelDebug).not.toBeNull();
+    (panelDebug.componentInstance as AiDraftPanelComponent).draftGenerated.emit(mockAiResult);
+    fixture.detectChanges();
+
+    const notice = fixture.nativeElement.querySelector('.editor-ai-notice') as HTMLElement | null;
+    expect(notice?.textContent).toContain('gemini-4-hydrogen');
+
+    const comp = fixture.componentInstance as unknown as {
+      form: {
+        getRawValue: () => {
+          title: string;
+          category: string;
+          tagsInput: string;
+          status: string;
+          symptom: string;
+          rootCause: string;
+          steps: Array<{ title: string; detail: string; command: string }>;
+        };
+      };
+      save: () => Promise<void>;
+    };
+
+    const formVal = comp.form.getRawValue();
+    expect(formVal.title).toBe(mockAiResult.draft.title);
+    expect(formVal.category).toBe('Network');
+    expect(formVal.tagsInput).toBe('wireguard, vpn');
+    expect(formVal.status).toBe('draft');
+    expect(formVal.steps.length).toBe(2);
+
+    await comp.save();
+    expect(repo.getBySlug('red-perdida-de-handshake-en-tunel-wireguard')).toBeDefined();
   });
 });

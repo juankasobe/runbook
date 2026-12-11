@@ -3,9 +3,11 @@ import { provideRouter, withComponentInputBinding, withViewTransitions } from '@
 import { environment } from '../environments/environment';
 import { FirebaseAuthAdapter } from './core/adapters/firebase-auth.adapter';
 import { FirestoreRunbookRepository } from './core/adapters/firestore-runbook.repository';
+import { GeminiRunbookAiAdapter } from './core/adapters/gemini-runbook-ai.adapter';
 import { LocalAuthAdapter } from './core/adapters/local-auth.adapter';
 import { LocalRunbookRepository } from './core/adapters/local-runbook.repository';
 import { AUTH_PORT } from './core/ports/auth.port';
+import { RUNBOOK_AI_PORT } from './core/ports/runbook-ai.port';
 import { RUNBOOK_REPOSITORY } from './core/ports/runbook.repository';
 import { routes } from './app.routes';
 
@@ -23,6 +25,10 @@ export const appConfig: ApplicationConfig = {
     {
       provide: AUTH_PORT,
       useClass: useFirebase ? FirebaseAuthAdapter : LocalAuthAdapter,
+    },
+    {
+      provide: RUNBOOK_AI_PORT,
+      useClass: GeminiRunbookAiAdapter,
     },
   ],
 };

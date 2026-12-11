@@ -97,6 +97,17 @@ export class FirebaseAuthAdapter implements AuthPort {
     this.firebaseSession.set(null);
   }
 
+  async getIdToken(): Promise<string | null> {
+    if (!this.firebaseService.isConfigured) {
+      return null;
+    }
+    const auth = this.firebaseService.getAuthInstance();
+    if (!auth.currentUser) {
+      return null;
+    }
+    return auth.currentUser.getIdToken();
+  }
+
   private syncFirebaseUser(user: User | null): void {
     if (!user || !isAuthorizedAdminEmail(user.email, user.emailVerified, environment.adminEmail)) {
       this.firebaseSession.set(null);

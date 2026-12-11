@@ -96,6 +96,33 @@
   gap: 0.75rem;
 }
 
+.editor-ai-notice {
+  margin-top: 1rem;
+  padding: 0.65rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: var(--rb-radius-md);
+  border-left: 3px solid var(--rb-sage);
+  background-color: var(--rb-sage-soft);
+  color: var(--rb-ink);
+  font-size: 0.86rem;
+}
+
+.editor-ai-notice__close {
+  border: 0;
+  background: none;
+  color: var(--rb-ink-2);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--rb-ink);
+  }
+}
+
 @media (max-width: 640px) {
   .editor-grid {
     grid-template-columns: minmax(0, 1fr);

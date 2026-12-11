@@ -4,9 +4,11 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "dev:netlify": "npx -y netlify-cli dev",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:functions": "node --test tests/generate-runbook.test.mts",
     "test:rules": "npx firebase-tools@latest emulators:exec --only firestore \"node --test tests/firestore.rules.test.mjs\""
   },
   "private": true,
@@ -19,6 +21,7 @@
     "@angular/platform-browser": "^19.1.0",
     "@angular/platform-browser-dynamic": "^19.1.0",
     "@angular/router": "^19.1.0",
+    "@google/genai": "^3.9.0",
     "firebase": "^13.4.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
@@ -29,6 +32,7 @@
     "@angular/cli": "^19.1.5",
     "@angular/compiler-cli": "^19.1.0",
     "@firebase/rules-unit-testing": "^6.0.0",
+    "@netlify/functions": "^7.0.0",
     "@types/jasmine": "~5.1.0",
     "jasmine-core": "~5.5.0",
     "karma": "~6.4.0",

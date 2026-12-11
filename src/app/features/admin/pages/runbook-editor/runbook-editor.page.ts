@@ -12,9 +12,12 @@ import {
   RunbookStatus,
   RunbookStep,
 } from '../../../../core/models/runbook.model';
+import { RunbookAiGenerateResult } from '../../../../core/models/runbook-ai.model';
+import { AUTH_PORT } from '../../../../core/ports/auth.port';
 import { RUNBOOK_REPOSITORY } from '../../../../core/ports/runbook.repository';
 import { slugify } from '../../../../core/utils/slugify.util';
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
+import { AiDraftPanelComponent } from '../../components/ai-draft-panel/ai-draft-panel.component';
 import {
   StepFormGroup,
   StepListEditorComponent,
@@ -25,7 +28,13 @@ const CATEGORIES: readonly RunbookCategory[] = ['Odoo', 'Network', 'Hardware', '
 /** Reactive form editor for creating and updating runbooks with ordered steps. */
 @Component({
   selector: 'app-runbook-editor-page',
-  imports: [ReactiveFormsModule, RouterLink, StepListEditorComponent, EmptyStateComponent],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    StepListEditorComponent,
+    AiDraftPanelComponent,
+    EmptyStateComponent,
+  ],
   templateUrl: './runbook-editor.page.html',
   styleUrl: './runbook-editor.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,6 +42,7 @@ const CATEGORIES: readonly RunbookCategory[] = ['Odoo', 'Network', 'Hardware', '
 export class RunbookEditorPageComponent {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly repository = inject(RUNBOOK_REPOSITORY);
+  private readonly authPort = inject(AUTH_PORT, { optional: true });
   private readonly router = inject(Router);
 
   readonly id = input<string | undefined>(undefined);
@@ -40,6 +50,10 @@ export class RunbookEditorPageComponent {
   protected readonly categories = CATEGORIES;
   protected readonly saving = signal(false);
   protected readonly notFound = signal(false);
+  protected readonly aiNotice = signal<string | null>(null);
+  protected readonly isDemoMode = computed(
+    () => this.authPort?.session()?.mode !== 'firebase',
+  );
 
   protected readonly form = this.fb.group({
     title: ['', [Validators.required, Validators.minLength(4)]],
@@ -179,6 +193,33 @@ export class RunbookEditorPageComponent {
 
   protected backToDashboard(): void {
     void this.router.navigateByUrl('/admin');
+  }
+
+  protected applyGeneratedDraft(result: RunbookAiGenerateResult): void {
+    const { draft } = result;
+    const currentRaw = this.form.getRawValue();
+
+    this.populateFromRunbook(
+      draft.title,
+      this.isEditMode() ? currentRaw.slug : '',
+      draft.category,
+      draft.tags,
+      this.isEditMode() ? currentRaw.status : 'draft',
+      draft.symptom,
+      draft.rootCause,
+      draft.steps,
+    );
+    this.form.markAsDirty();
+
+    this.aiNotice.set(
+      result.simulated
+        ? 'Borrador de ejemplo aplicado al formulario. Revisalo y editá lo necesario antes de guardar.'
+        : `Borrador generado con ${result.model} aplicado al formulario. Validá comandos y datos antes de publicar.`,
+    );
+  }
+
+  protected dismissAiNotice(): void {
+    this.aiNotice.set(null);
   }
 
   private createStepGroup(step?: RunbookStep): StepFormGroup {

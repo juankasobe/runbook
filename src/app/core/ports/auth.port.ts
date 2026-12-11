@@ -10,6 +10,7 @@ export interface AuthPort {
   signInWithGoogle?(): Promise<AuthSession>;
   signInDemo(): Promise<AuthSession>;
   signOut(): Promise<void>;
+  getIdToken?(): Promise<string | null>;
 }
 
 export const AUTH_PORT = new InjectionToken<AuthPort>('AUTH_PORT');

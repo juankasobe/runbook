@@ -36,6 +36,10 @@ export class LocalAuthAdapter implements AuthPort {
     }
   }
 
+  async getIdToken(): Promise<string | null> {
+    return null;
+  }
+
   private readStoredSession(): AuthSession | null {
     try {
       const raw = this.document.defaultView?.sessionStorage?.getItem(SESSION_KEY);

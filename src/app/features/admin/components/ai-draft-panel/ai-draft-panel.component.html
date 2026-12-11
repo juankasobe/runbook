@@ -1,0 +1,117 @@
+<section class="ai-panel" aria-labelledby="ai-panel-heading">
+  <div class="ai-panel__head">
+    <div class="ai-panel__title-group">
+      <span class="rb-badge rb-badge--sage">Gemini AI</span>
+      <h2 id="ai-panel-heading" class="ai-panel__title rb-serif">
+        Generador de borrador desde incidente
+      </h2>
+    </div>
+
+    <button
+      type="button"
+      class="rb-btn rb-btn--subtle ai-panel__toggle"
+      [attr.aria-expanded]="expanded()"
+      (click)="toggleExpanded()"
+    >
+      {{ expanded() ? 'Ocultar asistente' : 'Abrir asistente' }}
+    </button>
+  </div>
+
+  @if (expanded()) {
+    <div class="ai-panel__body">
+      <p class="ai-panel__hint">
+        Pegá notas de un ticket, un traceback o una captura de pantalla (también podés pegar la
+        imagen con <kbd>Ctrl+V</kbd>). Gemini va a estructurar título, categoría, etiquetas, síntoma,
+        causa raíz y pasos ejecutables.
+      </p>
+
+      @if (isDemoMode()) {
+        <div class="rb-callout rb-callout--ochre ai-panel__demo-note">
+          <strong>Modo Demo activo:</strong> la llamada en vivo a Gemini requiere iniciar sesión con
+          Google Admin para proteger la cuota de API. Podés probar el autocompletado con un borrador
+          de ejemplo.
+        </div>
+      }
+
+      <div class="ai-panel__field">
+        <label class="ai-panel__label" for="ai-incident-notes">
+          Notas del incidente, logs o error
+        </label>
+        <textarea
+          id="ai-incident-notes"
+          rows="4"
+          class="ai-panel__textarea"
+          [attr.maxlength]="maxNotesLength"
+          [value]="notes()"
+          (input)="onNotesInput($event)"
+          (paste)="onPaste($event)"
+          placeholder="Ej. Odoo 17 devuelve MemoryError en worker al imprimir factura QWeb; journalctl muestra..."
+        ></textarea>
+      </div>
+
+      <div class="ai-panel__attachments">
+        <label class="rb-btn rb-btn--subtle ai-panel__upload-btn">
+          Adjuntar captura (PNG/JPG/WebP)
+          <input
+            #imageInput
+            type="file"
+            class="ai-panel__file-input"
+            accept="image/png,image/jpeg,image/webp"
+            (change)="onFileSelected($event)"
+          />
+        </label>
+
+        @if (attachedImage(); as image) {
+          <div class="ai-panel__preview">
+            <img
+              class="ai-panel__thumb"
+              [src]="image.dataUrl"
+              [alt]="'Vista previa de ' + image.fileName"
+            />
+            <div class="ai-panel__preview-meta">
+              <span class="ai-panel__file-name rb-mono">{{ image.fileName }}</span>
+              <button
+                type="button"
+                class="ai-panel__remove-btn"
+                (click)="clearImage()"
+              >
+                Quitar captura
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      @if (errorMessage(); as error) {
+        <p class="ai-panel__alert" role="alert">{{ error }}</p>
+      }
+
+      @if (statusMessage(); as status) {
+        <p class="ai-panel__status" role="status">{{ status }}</p>
+      }
+
+      <div class="ai-panel__actions">
+        @if (isDemoMode()) {
+          <button
+            type="button"
+            class="rb-btn"
+            [disabled]="generating()"
+            (click)="generateDemo()"
+          >
+            Probar borrador de ejemplo
+          </button>
+        }
+
+        <button
+          type="button"
+          class="rb-btn rb-btn--primary"
+          [attr.aria-busy]="generating()"
+          [disabled]="!canGenerateLive()"
+          (click)="generateWithGemini()"
+        >
+          {{ generating() ? 'Generando borrador con Gemini...' : 'Generar borrador con Gemini' }}
+        </button>
+      </div>
+    </div>
+  }
+</section>

@@ -14,6 +14,26 @@
       </h1>
     </div>
 
+    <app-ai-draft-panel
+      [isDemoMode]="isDemoMode()"
+      [defaultOpen]="!isEditMode()"
+      (draftGenerated)="applyGeneratedDraft($event)"
+    />
+
+    @if (aiNotice(); as notice) {
+      <div class="editor-ai-notice" role="status">
+        <span>{{ notice }}</span>
+        <button
+          type="button"
+          class="editor-ai-notice__close"
+          aria-label="Cerrar aviso"
+          (click)="dismissAiNotice()"
+        >
+          ×
+        </button>
+      </div>
+    }
+
     <form class="editor-form" [formGroup]="form" (ngSubmit)="save()">
       <section class="editor-section">
         <div class="editor-grid">
